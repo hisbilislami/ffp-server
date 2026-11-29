@@ -4,6 +4,7 @@ import { prismaAdapter } from "@better-auth/prisma-adapter";
 import { betterAuth } from "better-auth";
 import { prisma } from "./sqlite-helper";
 import { bearer } from "better-auth/plugins";
+import { expo } from "@better-auth/expo";
 
 const allowedOrigins = (
   process.env.CORS_ORIGINS ?? "http://localhost:3000,http://localhost:3001"
@@ -35,5 +36,5 @@ export const auth = betterAuth({
   emailAndPassword: {
     enabled: true,
   },
-  plugins: [bearer()],
+  plugins: [bearer(), expo()],
 });
