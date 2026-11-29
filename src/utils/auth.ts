@@ -12,12 +12,22 @@ const allowedOrigins = (
   .map((origin) => origin.trim())
   .filter(Boolean);
 
+const trustedOrigins = [
+  ...allowedOrigins,
+  "ffpmobile://",
+
+  // Temporarily enable while testing with Expo Go / development URLs.
+  ...(process.env.EXPO_DEV_ORIGINS === "true"
+    ? ["exp://", "exp://**", "exp://192.168.*.*:*/**"]
+    : []),
+];
+
 export const auth = betterAuth({
   database: prismaAdapter(prisma, {
     provider: "sqlite",
   }),
   baseURL: process.env.BETTER_AUTH_URL ?? "http://localhost:3000/auth",
-  trustedOrigins: allowedOrigins,
+  trustedOrigins,
   emailAndPassword: {
     enabled: true,
   },
