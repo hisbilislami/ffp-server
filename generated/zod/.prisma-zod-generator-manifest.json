@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "generatorVersion": "unknown",
-  "generatedAt": "2026-10-29T08:29:14.402Z",
+  "generatedAt": "2026-11-29T08:15:48.747Z",
   "outputPath": "/home/hisbil/CreativeRoom/ffp-server/generated/zod",
   "files": [
     "schemas/enums/TransactionIsolationLevel.schema.ts",

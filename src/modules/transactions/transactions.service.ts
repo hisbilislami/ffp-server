@@ -15,9 +15,7 @@ export const transactionsService = {
     };
 
     if (search) {
-      whereCondition.OR = [
-        { name: { contains: search, mode: "insensitive" as const } },
-      ];
+      whereCondition.OR = [{ name: { contains: search } }];
     }
 
     return prisma.transactions.paginate({
