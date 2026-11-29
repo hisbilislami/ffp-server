@@ -17,8 +17,12 @@ const trustedOrigins = [
   "ffpmobile://",
 
   // Temporarily enable while testing with Expo Go / development URLs.
-  ...(process.env.EXPO_DEV_ORIGINS === "true"
-    ? ["exp://", "exp://**", "exp://192.168.*.*:*/**"]
+  ...(process.env.NODE_ENV === "development"
+    ? [
+        "exp://", // Trust any host of the exp:// scheme
+        "exp://**", // Trust all Expo URLs (wildcard matching)
+        "exp://192.168.*.*:*/**", // Trust 192.168.x.x IP range with any port and path
+      ]
     : []),
 ];
 
