@@ -1,5 +1,6 @@
 import { Prisma, PrismaClient } from "../../generated/prisma/client";
-import { PrismaBunSQLite } from "prisma-sqlite-bun-adapter";
+import { PrismaLibSql } from "@prisma/adapter-libsql";
+// import { PrismaBunSQLite } from "prisma-sqlite-bun-adapter";
 
 // const connectionString = Bun.env.DATABASE_URL;
 //
@@ -7,10 +8,16 @@ import { PrismaBunSQLite } from "prisma-sqlite-bun-adapter";
 //   throw new Error("Setup your database connection in your environment system.");
 // }
 
-const adapter = new PrismaBunSQLite(
-  { url: "file:./prisma/ffp-server.db" },
-  { timestampFormat: "unixepoch-ms" },
-);
+// if using local aqlite
+// const adapter = new PrismaBunSQLite(
+//   { url: "file:./prisma/ffp-server.db" },
+//   { timestampFormat: "unixepoch-ms" },
+// );
+
+const adapter = new PrismaLibSql({
+  url: String(process.env.TURSO_DATABASE_URL),
+  authToken: process.env.TURSO_AUTH_TOKEN,
+});
 
 export const basePrisma = new PrismaClient({ adapter });
 
